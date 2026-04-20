@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatterbox TTS - AI Voice Generation</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>Chatterbox <span class="accent">ONNX</span></h1>
+            <p>Generación de Voz AI de Alto Rendimiento</p>
+        </header>
+
+        <section class="glass-card">
+            <div class="input-group">
+                <label for="text-input">Tu mensaje</label>
+                <textarea id="text-input" placeholder="Escribe algo increíble aquí..."></textarea>
+            </div>
+
+            <div class="controls">
+                <div class="voice-select">
+                    <label for="voice-type">Voz</label>
+                    <select id="voice-type">
+                        <option value="default">Voz Estándar</option>
+                        <option value="warm">Voz Cálida</option>
+                        <option value="professional">Voz Profesional</option>
+                    </select>
+                </div>
+                <button id="generate-btn" class="btn-primary">
+                    <span class="btn-text">Generar Voz</span>
+                    <div class="loader" id="btn-loader"></div>
+                </button>
+            </div>
+
+            <div id="audio-container" class="audio-container hidden">
+                <div class="audio-info">
+                    <span class="icon">🔊</span>
+                    <span id="audio-status">Audio listo</span>
+                </div>
+                <audio id="audio-player" controls></audio>
+            </div>
+        </section>
+
+        <footer>
+            <p>Desarrollado con ❤️ para Render & Chatterbox</p>
+        </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

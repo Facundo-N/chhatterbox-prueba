@@ -1,0 +1,21 @@
+# Python environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# ONNX weights
+*.onnx
+*.bin
+*.model
+*.json
+!metadata.json
+
+# Audio outputs
+*.wav
+*.mp3
+
+# IDEs
+.vscode/
+.idea/
