@@ -9,6 +9,7 @@ tts_service = TTSService()
 class TTSRequest(BaseModel):
     text: str
     voice: str = "default"
+    language: str = "en"
 
 @router.post("/tts")
 async def generate_tts(request: TTSRequest):
@@ -16,7 +17,8 @@ async def generate_tts(request: TTSRequest):
         raise HTTPException(status_code=400, detail="Text is required")
     
     try:
-        audio_buffer = await tts_service.generate_speech(request.text, request.voice)
+        # Generate audio using the service
+        audio_buffer = await tts_service.generate_speech(request.text, request.voice, request.language)
         return StreamingResponse(audio_buffer, media_type="audio/wav")
     except Exception as e:
         print(f"[API Error] {e}")

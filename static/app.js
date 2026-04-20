@@ -1,25 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
     const textInput = document.getElementById('text-input');
+    const languageSelect = document.getElementById('language-type');
     const voiceSelect = document.getElementById('voice-type');
     const btnText = generateBtn.querySelector('.btn-text');
     const btnLoader = document.getElementById('btn-loader');
     const audioContainer = document.getElementById('audio-container');
     const audioPlayer = document.getElementById('audio-player');
-    const audioStatus = document.getElementById('audio-status');
 
     generateBtn.addEventListener('click', async () => {
         const text = textInput.value.trim();
-        const voice = voiceSelect.value;
-
         if (!text) {
-            alert('Por favor, ingresa algún texto para convertir a voz.');
+            alert('Por favor, escribe un texto para generar.');
             return;
         }
 
-        // Start loading state
-        setLoading(true);
-        audioContainer.classList.add('hidden');
+        // Set Loading State
+        generateBtn.disabled = true;
+        btnText.style.opacity = '0';
+        btnLoader.style.display = 'block';
 
         try {
             const response = await fetch('/tts', {
@@ -27,41 +26,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ text, voice })
+                body: JSON.stringify({ 
+                    text: text, 
+                    voice: voiceSelect.value,
+                    language: languageSelect.value
+                })
             });
 
-            if (!response.ok) {
-                const error = await response.json();
-                throw new Error(error.detail || 'Error en el servidor');
-            }
+            if (!response.ok) throw new Error('Error en la generación de voz');
 
-            // Convert response stream to blob
-            const audioBlob = await response.blob();
-            const audioUrl = URL.createObjectURL(audioBlob);
-
-            // Update player
-            audioPlayer.src = audioUrl;
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            
+            audioPlayer.src = url;
             audioContainer.classList.remove('hidden');
-            audioStatus.textContent = 'Audio generado con éxito';
             audioPlayer.play();
 
         } catch (error) {
             console.error('TTS Error:', error);
-            alert(`Error: ${error.message}`);
+            alert('Algo salió mal. Por favor intenta de nuevo.');
         } finally {
-            setLoading(false);
-        }
-    });
-
-    function setLoading(isLoading) {
-        if (isLoading) {
-            generateBtn.disabled = true;
-            btnText.style.opacity = '0';
-            btnLoader.style.display = 'block';
-        } else {
+            // Reset State
             generateBtn.disabled = false;
             btnText.style.opacity = '1';
             btnLoader.style.display = 'none';
         }
-    }
+    });
 });
